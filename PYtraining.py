@@ -90,6 +90,39 @@ plt.legend(frameon=True, facecolor='white', framealpha=0.9)
 plt.tight_layout()
 plt.show()
 
+# Section 6: Simulated model metrics and feature importance.
+epochs = np.arange(1, 21)
+train_loss = np.exp(-epochs * 0.2) + 0.1 + np.random.normal(0, 0.01, size=20)
+val_loss = np.exp(-epochs * 0.18) + 0.2 + np.random.normal(0, 0.02, size=20)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+
+ax1.plot(epochs, train_loss, 'o-', color='#2980b9', label='Training Loss', linewidth=2)
+ax1.plot(epochs, val_loss, 's--', color='#e67e22', label='Validation Loss', linewidth=2)
+ax1.set_title('Model Loss over Training Epochs', fontsize=12, fontweight='bold')
+ax1.set_xlabel('Epoch')
+ax1.set_ylabel('Loss Value')
+ax1.legend()
+ax1.grid(True, linestyle='--', alpha=0.6)
+
+features = ['Sex_Female', 'Pclass', 'Fare', 'Age', 'SibSp']
+importance = [0.42, 0.25, 0.18, 0.10, 0.05]
+
+y_pos = np.arange(len(features))
+ax2.barh(y_pos, importance, align='center', color='#16a085', edgecolor='black')
+ax2.set_yticks(y_pos)
+ax2.set_yticklabels(features)
+ax2.invert_yaxis()
+ax2.set_xlabel('Gini Importance')
+ax2.set_title('Machine Learning Model Feature Importance', fontsize=12, fontweight='bold')
+ax2.grid(axis='x', linestyle='--', alpha=0.7)
+
+# Section 7: Save the visualization before showing it.
+plt.tight_layout()
+fig.savefig('ai_model_performance.png', dpi=300, bbox_inches='tight')
+print("Successfully generated and saved 'ai_model_performance.png' in the current working directory!")
+plt.show()
+
 print("Hello World - This is Sudheer!")
 
 name = "Sudheer"
