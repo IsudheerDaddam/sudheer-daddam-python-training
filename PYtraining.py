@@ -73,6 +73,23 @@ plt.grid(axis='y', linestyle='--', alpha=0.7)
 plt.tight_layout()
 plt.show()
 
+# Section 5: Compare age and fare by survival outcome.
+plt.figure(figsize=(9, 6))
+
+survived = df[df['Survived'] == 1]
+died = df[df['Survived'] == 0]
+
+plt.scatter(died['Age'], died['Fare'], color='#e74c3c', alpha=0.6, label='Did Not Survive', s=40)
+plt.scatter(survived['Age'], survived['Fare'], color='#2ecc71', alpha=0.7, label='Survived', s=50, marker='^')
+
+plt.title('Age vs Fare Split by Survival Outcome', fontsize=13, fontweight='bold')
+plt.xlabel('Age (Years)')
+plt.ylabel('Fare ($)')
+plt.ylim(0, 300)
+plt.legend(frameon=True, facecolor='white', framealpha=0.9)
+plt.tight_layout()
+plt.show()
+
 print("Hello World - This is Sudheer!")
 
 name = "Sudheer"
